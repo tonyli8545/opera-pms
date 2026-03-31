@@ -1,0 +1,19 @@
+# OPERA PMS 5.x Knowledge Base
+
+This directory contains a structured knowledge base for Oracle OPERA PMS 5.x (On-Premise).
+
+## How to Use
+- For any OPERA 5.x question, start by reading SKILL.md for the routing table
+- Then read the relevant index.md in the matched directory
+- Then read the specific topic file
+
+## Directory Structure
+Mirrors Oracle OPERA 5.6 Help System navigation tree.
+See SKILL.md for the complete domain routing table.
+
+## Key Directories
+- pms-operations/ — Core hotel operations (reservations, front desk, cashiering, etc.)
+- configuration/ — OPERA Controls and system configuration
+- interfaces/ — IFC8, OXI, HTNG, OWS device/system interfaces
+- sales-catering/ — Events and catering management
+- reports/ — Hotel reports and statistics
