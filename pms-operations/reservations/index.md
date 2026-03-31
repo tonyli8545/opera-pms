@@ -4,7 +4,55 @@
 
 ## Overview
 
-预订模块是 OPERA PMS 的核心入口，管理从创建预订到入住前的全部流程。支持个人预订、团队预订、共享房间、关联预订、等候名单等多种预订模式，并提供路由指令、押金/取消政策、套餐、固定费用、Trace、Alert 等丰富的预订附属功能。
+预订模块是 OPERA PMS 的核心入口，管理从创建预订到入住前的全部流程。
+
+### 预订生命周期
+
+```
+                    ┌──────────┐
+                    │ Tentative│ (optional, for blocks)
+                    └────┬─────┘
+                         │ Confirm
+                    ┌────▼─────┐
+          ┌─────── │ Reserved  │ ───────┐
+          │        └────┬─────┘        │
+          │ Cancel      │ Arrival Day  │ No Show
+   ┌──────▼──────┐ ┌───▼──────┐ ┌─────▼──────┐
+   │ Cancelled   │ │ Due In   │ │ No Show    │
+   └──────┬──────┘ └───┬──────┘ └────────────┘
+          │ Reinstate   │ Check-In
+          │        ┌────▼──────┐
+          └───────►│ Checked In│ (In House)
+                   └────┬──────┘
+                        │ Check-Out
+                   ┌────▼──────┐
+                   │Checked Out│
+                   └───────────┘
+```
+
+关键状态转换：Reserved → Due In（夜审自动）→ Checked In（前台操作）→ Checked Out（结账）。取消后可 Reinstate。
+
+### 预订类型
+
+| 类型 | 说明 |
+|------|------|
+| **Individual** | 标准散客预订，一位客人一间房 |
+| **Block (Group)** | 关联团队 Block 的预订，使用 Block 协议价 |
+| **Share** | 多人共享同一房间，各有独立 Folio |
+| **Linked** | 多间房关联但独立计费（家庭、VIP 随行） |
+| **Walk-In** | 无预订到店，前台即时创建 |
+| **Day Use** | 当日入住当日退房，无过夜 |
+| **Waitlist** | 无房时排队等候，按优先级自动转换 |
+
+### 可用性概念
+
+```
+Available = Physical Rooms - OOO - House Use - Occupied - Reserved - Block Allocations + Overbooking
+```
+
+### 收益管理工具
+
+OPERA 提供执行收益策略的工具：Hurdle Rate（门槛价）、Rate Restrictions（CTA/CTD/MLOS/关闭价码）、BAR 动态定价、Sell Limit 控制。收益经理可手动设置或通过外部 RMS 推送策略。
 
 ## Sub-topics
 

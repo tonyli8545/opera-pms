@@ -6,6 +6,38 @@
 
 OPERA Controls 是系统的全局参数配置中心，包含数千个功能开关和参数设置。通过这些参数，酒店可以在不修改代码的情况下开启/关闭功能、调整业务规则、控制系统行为。参数按业务域分组管理，是 OPERA "参数化驱动" 设计理念的核心体现。
 
+### 为什么用参数而不是代码？
+
+- **One Codebase**: Oracle 维护一套产品代码，不为每家酒店做定制开发
+- **Upgrade-Safe**: 参数在软件升级后保留
+- **Reversible**: 无需部署代码即可开关功能
+- **Per-Property**: 同一集团下不同酒店可有不同配置
+- **Auditable**: 所有参数变更记录在 Changes Log 中
+
+### 参数层级继承
+
+```
+Chain Level (Enterprise) → 全局默认值
+└── Hub Level (Regional/Brand) → 区域覆盖
+    └── Property Level (Hotel) → 酒店级覆盖
+```
+
+低层级可覆盖高层级设置（部分参数可被 Chain 锁定，酒店不可修改）。
+
+### 常用参数开关示例
+
+| Control | ON | OFF |
+|---------|-----|-----|
+| **Overbooking** | 允许超售 | 可售房=物理房 |
+| **Auto Room Assignment** | 系统自动排房 | 前台手动选房 |
+| **Direct Bill** | 退房可挂账到 AR | 必须当场结清 |
+| **Rate Override** | 允许修改房价 | 按 Rate Code 锁定 |
+| **Credit Card Required** | 入住必须提供信用卡 | 可无卡入住 |
+
+### 对集成的影响
+
+构建集成时需关注参数：部分 API 操作依赖特定参数开启、验证规则受参数控制、某些数据字段仅在对应参数开启时才有值。
+
 ## Sub-topics
 
 | Topic | File | Description |

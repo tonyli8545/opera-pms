@@ -6,6 +6,10 @@
 
 Events（宴会事件）模块管理酒店的会议、宴会、婚礼等场地活动。从事件创建、场地排期（Function Diary）、资源调配到菜单规划和餐饮收入预测，提供宴会业务的全流程管理。是 S&C 模块中直接创造餐饮收入的核心功能。
 
+### 事件套餐（Event Packages）
+
+常见套餐类型：DDR（Day Delegate Rate，含会议室+茶歇+午餐+AV）、24h DDR（含晚餐+住宿）、Half Day Package、Reception Package、Wedding Package。套餐将场地租赁、F&B、AV 资源按人均价格打包出售，Revenue 按部门拆分入账。
+
 ## Sub-topics
 
 | Topic | File | Description |

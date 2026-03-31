@@ -4,7 +4,42 @@
 
 ## Overview
 
-Block（房组/团队预订）模块管理团队和批量预订的房量分配与控制。从 Block 创建、房量分配（Allocation）、Rooming List 录入到 Cutoff Date 管理，支持酒店对团队业务的精细化管控。Block 可由 PMS 端创建，也可从 Sales & Catering 模块同步。
+Block（房组/团队预订）模块管理团队和批量预订的房量分配与控制。
+
+### Block 生命周期
+
+```
+┌───────────┐
+│ Tentative │ (initial, not confirmed)
+└─────┬─────┘
+      │ Confirm
+┌─────▼─────┐
+│ Definite  │ (confirmed, rooms allocated)
+└─────┬─────┘
+      ├──────────────┐
+      │              │ Cancel
+┌─────▼─────┐  ┌────▼──────┐
+│ Actual    │  │ Cancelled │
+│ (in-house)│  └───────────┘
+└─────┬─────┘
+      │ Post-departure
+┌─────▼─────┐
+│ Closed    │ (all guests checked out, final)
+└───────────┘
+```
+
+Block 创建时包含：Block Code、Block Name、日期范围、房量分配、协议价、关联档案（Group/Company/Contact）、Cutoff Date、押金/取消政策。
+
+### Block vs Reservation
+
+| Block | Reservation |
+|-------|-------------|
+| 持有房量（Inventory Hold） | 预订具体住宿 |
+| 汇总分配（无需客人） | 需要宾客档案 |
+| 有业务生命周期（销售→运营） | 有宾客生命周期（预订→入住） |
+| 不能 Check In | 可以 Check In |
+
+Block 下的个人预订是关联到 Block 的独立 Reservation。
 
 ## Sub-topics
 

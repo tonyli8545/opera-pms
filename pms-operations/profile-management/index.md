@@ -4,7 +4,37 @@
 
 ## Overview
 
-档案管理模块是 OPERA 的数据基础，管理所有与酒店业务相关的实体档案。包括宾客（Guest）、公司（Company）、旅行社（Travel Agent）、来源（Source）和团队（Group）五大档案类型，以及会员计划和协议价管理。档案是预订、账务和 CRM 的核心关联对象。
+档案管理模块是 OPERA 的数据基础，管理所有与酒店业务相关的实体档案。OPERA 使用统一的 Profile 模型，所有与酒店互动的个人或组织都是 Profile：
+
+```
+Profile (base entity)
+├── Guest / Contact         — 个人档案
+│   ├── Guest              — 入住客人（有预订记录）
+│   └── Contact            — 非入住联系人（销售联系人、活动策划人）
+│
+├── Sales Account           — 组织档案
+│   ├── Company            — 企业客户（协议价、AR、路由）
+│   ├── Travel Agent (TA)  — 订房代理（佣金、IATA 号码）
+│   ├── Source             — 预订来源（网站、呼叫中心、会议局）
+│   └── Group              — 团队组织（协会、运动队）
+│
+└── Linked Profiles         — 档案之间的关系
+    ├── Company ↔ Contact  — "Jane 是 Acme 的差旅经理"
+    ├── Guest ↔ Guest      — "John 是 Mary 的配偶"
+    └── TA ↔ Company       — "携程代理华为的订房"
+```
+
+Profile 关系是**双向的** — 创建"John works at Acme"同时也创建"Acme employs John"。
+
+一笔预订可以关联**多个 Profile**，每个角色不同：
+
+| 角色 | Profile 类型 | 影响 |
+|------|-------------|------|
+| **Guest** | Guest/Contact | 偏好、积分 |
+| **Company** | Company | 协议价、账单路由 |
+| **Travel Agent** | TA | 佣金计算 |
+| **Source** | Source | 收入分析 |
+| **Group** | Group | Block pickup 追踪 |
 
 ## Sub-topics
 
